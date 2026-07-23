@@ -5,7 +5,7 @@ import "../styles/project.css";
 import restaurant from "../assets/restaurant.png";
 import shoe from "../assets/shoe.png";
 import travel from "../assets/travel.png";
-// import emotion from "../assets/emotion.png";
+import emotion from "../assets/face.png";
 
 const projects = [
   {
@@ -35,6 +35,23 @@ const projects = [
     tech: ["Figma", "UI/UX", "Prototype"],
     github: "https://github.com/sahayasiboni-byte/",
     live: "https://www.figma.com/proto/0Ni2215ELIUjeb4MldKLv0/Own-Project?node-id=14-3",
+  },
+  {
+    title: "Face Emotion Detection",
+    image: emotion,
+    description:
+      "Developed a real-time Facial Emotion Detection web application that identifies human emotions from webcam input or uploaded images using Deep Learning and Computer Vision techniques.",
+    tech: ["Python",
+"Streamlit",
+"TensorFlow",
+"Keras",
+"OpenCV",
+"NumPy",
+"Pillow (PIL)",
+"Matplotlib",
+"Git & GitHub"],
+    github: "https://github.com/sahayasiboni-byte/",
+    
   },
 ];
 

@@ -1,0 +1,267 @@
+/* ==========================
+   CONTACT SECTION
+========================== */
+
+#contact{
+    padding:100px 0;
+    background:linear-gradient(135deg,#eef5ff,#ffffff,#f7fbff);
+    overflow:hidden;
+}
+
+/* Heading */
+
+.contact-heading h6{
+    color:#0d6efd;
+    letter-spacing:3px;
+    font-weight:700;
+    text-transform:uppercase;
+    margin-bottom:15px;
+}
+
+.contact-heading h2{
+    font-size:42px;
+    font-weight:700;
+    color:#222;
+    margin-bottom:20px;
+}
+
+.contact-heading p{
+    color:#666;
+    max-width:600px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* ==========================
+   LEFT CARD
+========================== */
+
+.contact-card{
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(18px);
+    border-radius:25px;
+    padding:35px;
+    border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 20px 45px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.contact-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 50px rgba(13,110,253,.15);
+}
+
+.contact-item{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:28px;
+    transition:.3s;
+}
+
+.contact-item:last-child{
+    margin-bottom:0;
+}
+
+.contact-item:hover{
+    transform:translateX(8px);
+}
+
+.icon{
+    width:60px;
+    height:60px;
+    min-width:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#0d6efd,#4f8cff);
+    color:#fff;
+    font-size:24px;
+    border-radius:50%;
+    transition:.4s;
+    box-shadow:0 8px 20px rgba(13,110,253,.25);
+}
+
+.contact-item:hover .icon{
+    transform:rotate(360deg) scale(1.08);
+}
+
+.contact-item h5{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:4px;
+    color:#222;
+}
+
+.contact-item p{
+    margin:0;
+    color:#666;
+}
+
+.contact-item a{
+    color:#0d6efd;
+    text-decoration:none;
+    transition:.3s;
+    word-break:break-word;
+}
+
+.contact-item a:hover{
+    color:#0056d6;
+}
+
+/* ==========================
+   CONTACT FORM
+========================== */
+
+.contact-form{
+    background:#fff;
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 20px 45px rgba(0,0,0,.08);
+}
+
+.contact-form input,
+.contact-form textarea{
+
+    width:100%;
+    padding:16px 20px;
+    border-radius:15px;
+    border:2px solid #eee;
+    margin-bottom:20px;
+    outline:none;
+    transition:.3s;
+    font-size:16px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+
+    border-color:#0d6efd;
+    box-shadow:0 0 15px rgba(13,110,253,.15);
+}
+
+.contact-form textarea{
+    resize:none;
+}
+
+/* Button */
+
+.contact-form button{
+
+    width:100%;
+    border:none;
+    padding:16px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#0d6efd,#4f8cff);
+    color:#fff;
+    font-size:18px;
+    font-weight:600;
+    transition:.4s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+
+.contact-form button:hover{
+
+    transform:translateY(-5px);
+    box-shadow:0 20px 35px rgba(13,110,253,.3);
+}
+
+/* ==========================
+   Floating Animation
+========================== */
+
+.contact-card,
+.contact-form{
+
+    animation:floatCard 5s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media(max-width:992px){
+
+#contact{
+padding:80px 0;
+}
+
+.contact-card{
+margin-bottom:35px;
+}
+
+.contact-heading h2{
+font-size:36px;
+}
+
+}
+
+@media(max-width:768px){
+
+.contact-heading h2{
+font-size:30px;
+}
+
+.contact-form,
+.contact-card{
+padding:25px;
+}
+
+.contact-item{
+align-items:flex-start;
+}
+
+.icon{
+width:50px;
+height:50px;
+font-size:20px;
+}
+
+}
+
+@media(max-width:576px){
+
+#contact{
+padding:70px 15px;
+}
+
+.contact-heading h2{
+font-size:28px;
+}
+
+.contact-heading p{
+font-size:15px;
+}
+
+.contact-item{
+flex-direction:column;
+align-items:center;
+text-align:center;
+gap:12px;
+}
+
+.contact-form button{
+font-size:16px;
+padding:14px;
+}
+
+}

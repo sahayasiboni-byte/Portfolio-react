@@ -72,7 +72,7 @@ function Hero() {
               </button>
 
               <a
-                href="portfolio-react/src/components/Contact.jsx"
+                href="#contact"
                 className="btn hero-btn-outline"
               >
                 <FaEnvelope /> Contact Me

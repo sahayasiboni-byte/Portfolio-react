@@ -6,6 +6,7 @@ import Qualification from "./components/Qualification";
 import Projects from "./components/Projects";
 import Hobbies from "./components/Hobbies";
 import Footer from "./components/Footer";
+import Contact from "./components/Contact";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
       <Qualification />
       <Projects />
       <Hobbies />
+      <Contact/>
       <Footer />
     </>
   );

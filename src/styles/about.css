@@ -1,0 +1,237 @@
+/* ==========================
+        ABOUT SECTION
+========================== */
+
+#about {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #f8fbff, #eef4ff);
+  overflow: hidden;
+}
+
+/* Section Heading */
+
+#about h6 {
+  color: #0d6efd;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+#about h2 {
+  font-weight: 700;
+}
+
+#about p {
+  line-height: 1.8;
+}
+
+/* ==========================
+      IMAGE
+========================== */
+
+#about img {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 20px;
+  transition: 0.5s;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+#about img:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+/* Floating Animation */
+
+@keyframes float {
+
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+
+}
+
+/* ==========================
+      TEXT
+========================== */
+
+#about h5 {
+  color: #666;
+  font-weight: 600;
+}
+
+#about strong {
+  color: #222;
+}
+
+#about span.text-success {
+  font-weight: bold;
+}
+
+/* ==========================
+      INFO BOXES
+========================== */
+
+#about .col-md-6.mb-3 {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 18px !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,.06);
+  transition: .4s;
+}
+
+#about .col-md-6.mb-3:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(13,110,253,.15);
+}
+
+/* ==========================
+      STATISTICS
+========================== */
+
+#about .shadow {
+  border-radius: 18px !important;
+  transition: .4s;
+  background: white !important;
+  padding: 25px 15px !important;
+  border: none;
+  overflow: hidden;
+  position: relative;
+}
+
+#about .shadow::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 120%;
+
+  height: 120%;
+
+  top: -120%;
+
+  left: -120%;
+
+  background: linear-gradient(
+      135deg,
+      transparent,
+      rgba(13,110,253,.08),
+      transparent
+  );
+
+  transition: .7s;
+
+}
+
+#about .shadow:hover::before {
+
+  top: 100%;
+
+  left: 100%;
+
+}
+
+#about .shadow:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(13,110,253,.18) !important;
+}
+
+#about h3 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+#about small {
+  font-size: 15px;
+  color: #666;
+}
+
+/* ==========================
+      BUTTON
+========================== */
+
+#about .btn-primary {
+
+  padding: 14px 35px;
+
+  border-radius: 40px;
+
+  font-weight: 600;
+
+  transition: .4s;
+
+  background: linear-gradient(135deg,#0d6efd,#4f8cff);
+
+  border: none;
+
+}
+
+#about .btn-primary:hover {
+
+  transform: translateY(-5px);
+
+  box-shadow: 0 15px 35px rgba(13,110,253,.3);
+
+}
+
+/* ==========================
+      RESPONSIVE
+========================== */
+
+@media (max-width:992px){
+
+#about{
+
+padding:80px 0;
+
+}
+
+#about img{
+
+margin-bottom:40px;
+
+}
+
+}
+
+@media (max-width:768px){
+
+#about h2{
+
+font-size:32px;
+
+}
+
+#about h3{
+
+font-size:28px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+#about{
+
+text-align:center;
+
+}
+
+#about .btn{
+
+width:100%;
+
+}
+
+}

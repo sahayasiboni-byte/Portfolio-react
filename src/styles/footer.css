@@ -1,209 +1,593 @@
-/*========================
-        FOOTER
-========================*/
+/* =========================================
+   FOOTER
+========================================= */
 
-#footer{
+#footer {
+    position: relative;
+    overflow: hidden;
 
-    background:#0b1120;
+    background: #090612;
 
-    color:white;
+    color: #ffffff;
 
-    padding:70px 0 20px;
+    padding: 80px 0 25px;
+
+    border-top: 1px solid rgba(190, 110, 255, 0.25);
+}
+
+
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+#footer::before {
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    top: -250px;
+    left: 10%;
+
+    background: rgba(150, 50, 255, 0.12);
+
+    filter: blur(100px);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+/* Right Glow */
+
+#footer::after {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    bottom: -200px;
+    right: 10%;
+
+    background: rgba(100, 40, 255, 0.10);
+
+    filter: blur(100px);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   FOOTER CONTENT
+========================================= */
+
+#footer .container {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================
+   FOOTER LOGO
+========================================= */
+
+.footer-logo {
+    font-size: 32px;
+
+    font-weight: 700;
+
+    margin-bottom: 20px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 15px rgba(190, 80, 255, 0.65);
+}
+
+
+/* Logo Gradient */
+
+.footer-logo::first-letter {
+    color: #c45cff;
+}
+
+
+/* =========================================
+   FOOTER TEXT
+========================================= */
+
+#footer p {
+    color: rgba(255, 255, 255, 0.68);
+
+    line-height: 1.8;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   FOOTER HEADINGS
+========================================= */
+
+#footer h4 {
+    position: relative;
+
+    display: inline-block;
+
+    margin-bottom: 25px;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px rgba(190, 80, 255, 0.4);
+}
+
+
+/* Heading underline */
+
+#footer h4::after {
+    content: "";
+
+    display: block;
+
+    width: 35px;
+
+    height: 3px;
+
+    margin-top: 8px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7b2cff,
+            #d58cff
+        );
+
+    box-shadow:
+        0 0 10px rgba(190, 80, 255, 0.6);
+}
+
+
+/* =========================================
+   QUICK LINKS
+========================================= */
+
+.footer-links {
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+}
+
+
+.footer-links li {
+    margin-bottom: 13px;
+}
+
+
+.footer-links a {
+    position: relative;
+
+    text-decoration: none;
+
+    color: rgba(255, 255, 255, 0.68);
+
+    transition: all 0.3s ease;
+
+    padding-left: 0;
+}
+
+
+.footer-links a::before {
+    content: "›";
+
+    opacity: 0;
+
+    margin-right: 0;
+
+    color: #d58cff;
+
+    transition: all 0.3s ease;
+}
+
+
+.footer-links a:hover {
+    color: #d58cff;
+
+    padding-left: 8px;
+
+    text-shadow:
+        0 0 10px rgba(213, 140, 255, 0.5);
+}
+
+
+.footer-links a:hover::before {
+    opacity: 1;
+
+    margin-right: 7px;
+}
+
+
+/* =========================================
+   CONTACT INFORMATION
+========================================= */
+
+.footer-contact {
+    position: relative;
+}
+
+
+#footer .footer-contact p {
+    display: flex;
+
+    align-items: center;
+
+    margin-bottom: 16px;
+}
+
+
+/* =========================================
+   CONTACT ICON
+========================================= */
+
+.footer-icon {
+    min-width: 35px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 12px;
+
+    padding: 9px;
+
+    border-radius: 10px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7b2cff,
+            #c45cff
+        );
+
+    box-shadow:
+        0 0 15px rgba(170, 70, 255, 0.3);
+
+    transition: all 0.3s ease;
+}
+
+
+#footer p:hover .footer-icon {
+    transform: scale(1.1);
+
+    box-shadow:
+        0 0 22px rgba(190, 80, 255, 0.65);
+}
+
+
+/* =========================================
+   SOCIAL ICONS
+========================================= */
+
+.social-icons {
+    display: flex;
+
+    gap: 14px;
+
+    margin-top: 25px;
+}
+
+
+.social-icons a {
+    position: relative;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    color: #ffffff;
+
+    font-size: 20px;
+
+    text-decoration: none;
+
+    background:
+        rgba(30, 15, 50, 0.75);
+
+    border:
+        1px solid rgba(190, 110, 255, 0.35);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(10px);
+
+    -webkit-backdrop-filter: blur(10px);
+
+    transition: all 0.4s ease;
+
+    overflow: hidden;
+}
+
+
+/* Social shine */
+
+.social-icons a::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.15),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: 0.7s;
+}
+
+
+.social-icons a:hover::before {
+    left: 130%;
+}
+
+
+/* Social hover */
+
+.social-icons a:hover {
+    color: #ffffff;
+
+    transform:
+        translateY(-8px)
+        rotate(360deg);
+
+    border-color:
+        rgba(213, 140, 255, 0.85);
+
+    background:
+        linear-gradient(
+            135deg,
+            #7b2cff,
+            #c45cff
+        );
+
+    box-shadow:
+        0 0 25px rgba(170, 70, 255, 0.55),
+        0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+#footer hr {
+    margin: 45px 0 25px;
+
+    border: 0;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(190, 110, 255, 0.5),
+            transparent
+        );
+
+    opacity: 1;
+}
+
+
+/* =========================================
+   FOOTER BOTTOM
+========================================= */
+
+.footer-bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+.footer-bottom p {
+    margin: 0;
+
+    color:
+        rgba(255, 255, 255, 0.55);
+}
+
+
+/* =========================================
+   TOP BUTTON
+========================================= */
+
+.top-btn {
+    position: relative;
+
+    width: 50px;
+    height: 50px;
+
+    border: 1px solid
+        rgba(210, 130, 255, 0.45);
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7b2cff,
+            #c45cff
+        );
+
+    color: #ffffff;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        0 0 20px rgba(170, 70, 255, 0.35);
+
+    transition: all 0.4s ease;
+
+    overflow: hidden;
+}
+
+
+/* Button shine */
+
+.top-btn::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.25),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: 0.7s;
+}
+
+
+.top-btn:hover::before {
+    left: 130%;
+}
+
+
+.top-btn:hover {
+    transform:
+        translateY(-8px)
+        scale(1.05);
+
+    box-shadow:
+        0 0 30px rgba(190, 80, 255, 0.65),
+        0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================================
+   CONTACT LINK STYLE
+========================================= */
+
+#footer a {
+    transition: all 0.3s ease;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    #footer {
+        padding: 70px 20px 25px;
+    }
+
+    .footer-logo {
+        font-size: 28px;
+    }
+
+    #footer h4 {
+        font-size: 19px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+
+        text-align: center;
+
+        gap: 20px;
+    }
+
+    .top-btn {
+        width: 48px;
+        height: 48px;
+    }
 
 }
 
-.footer-logo{
 
-    font-size:32px;
+/* =========================================
+   MOBILE
+========================================= */
 
-    font-weight:700;
+@media (max-width: 480px) {
 
-    color:#0d6efd;
+    #footer {
+        padding: 60px 15px 20px;
+    }
 
-}
+    .footer-logo {
+        font-size: 26px;
+    }
 
-#footer p{
+    #footer p {
+        font-size: 14px;
+    }
 
-    color:#c8c8c8;
-
-    line-height:1.8;
-
-}
-
-#footer h4{
-
-    margin-bottom:20px;
-
-    font-weight:600;
-
-}
-
-/* Links */
-
-.footer-links{
-
-    list-style:none;
-
-    padding:0;
-
-}
-
-.footer-links li{
-
-    margin-bottom:12px;
-
-}
-
-.footer-links a{
-
-    text-decoration:none;
-
-    color:#c8c8c8;
-
-    transition:.3s;
-
-}
-
-.footer-links a:hover{
-
-    color:#0d6efd;
-
-    padding-left:8px;
-
-}
-
-/* Contact */
-
-.footer-icon{
-
-    color:#0d6efd;
-
-    margin-right:10px;
-
-}
-
-/* Social */
-
-.social-icons{
-
-    display:flex;
-
-    gap:15px;
-
-    margin-top:20px;
-
-}
-
-.social-icons a{
-
-    width:45px;
-
-    height:45px;
-
-    border-radius:50%;
-
-    background:#1c2740;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    color:white;
-
-    font-size:20px;
-
-    transition:.4s;
-
-}
-
-.social-icons a:hover{
-
-    background:#0d6efd;
-
-    transform:translateY(-8px) rotate(360deg);
-
-}
-
-/* Bottom */
-
-.footer-bottom{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    margin-top:20px;
-
-}
-
-.footer-bottom p{
-
-    margin:0;
-
-}
-
-/* Top Button */
-
-.top-btn{
-
-    width:50px;
-
-    height:50px;
-
-    border:none;
-
-    border-radius:50%;
-
-    background:#0d6efd;
-
-    color:white;
-
-    font-size:20px;
-
-    cursor:pointer;
-
-    transition:.4s;
-
-}
-
-.top-btn:hover{
-
-    transform:translateY(-8px);
-
-    background:#2563eb;
-
-}
-
-/* Divider */
-
-hr{
-
-    border-color:rgba(255,255,255,.1);
-
-}
-
-/* Responsive */
-
-@media(max-width:768px){
-
-.footer-bottom{
-
-flex-direction:column;
-
-gap:20px;
-
-text-align:center;
-
-}
-
-.footer-logo{
-
-font-size:28px;
-
-}
+    .social-icons a {
+        width: 44px;
+        height: 44px;
+    }
 
 }

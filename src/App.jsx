@@ -7,6 +7,9 @@ import Projects from "./components/Projects";
 import Hobbies from "./components/Hobbies";
 import Footer from "./components/Footer";
 import Contact from "./components/Contact";
+import { s, style } from "framer-motion/client";
+import "./App.css"
+
 
 function App() {
   return (

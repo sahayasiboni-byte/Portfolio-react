@@ -1,41 +1,937 @@
-.section-subtitle{
-    color:#0d6efd;
-    font-weight:700;
-    letter-spacing:3px;
-    text-transform:uppercase;
+/* =========================================
+   SKILLS SECTION
+========================================= */
+
+#skills {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 100vh;
+    padding: 110px 0;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(123, 44, 255, 0.25),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(196, 92, 255, 0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(70, 40, 180, 0.18),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #090612,
+            #10081d,
+            #080611
+        );
+
+    background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        300% 300%;
+
+    animation: skillsBackground 15s ease infinite;
 }
 
-.section-title{
-    font-size:42px;
-    font-weight:700;
-    margin:15px 0;
+
+/* =========================================
+   ANIMATED BACKGROUND
+========================================= */
+
+@keyframes skillsBackground {
+
+    0% {
+        background-position:
+            0% 0%,
+            100% 0%,
+            50% 100%,
+            0% 50%;
+    }
+
+    50% {
+        background-position:
+            30% 30%,
+            70% 60%,
+            30% 70%,
+            100% 50%;
+    }
+
+    100% {
+        background-position:
+            0% 0%,
+            100% 0%,
+            50% 100%,
+            0% 50%;
+    }
 }
 
-.section-description{
-    max-width:700px;
-    margin:auto;
-    color:#666;
-    line-height:1.8;
+
+/* =========================================
+   LEFT GLOWING ORB
+========================================= */
+
+#skills::before {
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    top: -150px;
+    left: -150px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(174, 70, 255, 0.30),
+            rgba(123, 44, 255, 0.12),
+            transparent 70%
+        );
+
+    border-radius: 50%;
+
+    filter: blur(35px);
+
+    animation:
+        skillsOrbOne 10s ease-in-out infinite alternate;
+
+    z-index: 0;
+
+    pointer-events: none;
 }
 
-.category-title{
-    font-size:28px;
-    font-weight:700;
-    color:#0d6efd;
-    border-left:5px solid #0d6efd;
-    padding-left:15px;
-    margin-bottom:30px;
+
+/* =========================================
+   RIGHT GLOWING ORB
+========================================= */
+
+#skills::after {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    right: -180px;
+    bottom: -180px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(90, 60, 255, 0.28),
+            rgba(196, 92, 255, 0.10),
+            transparent 70%
+        );
+
+    border-radius: 50%;
+
+    filter: blur(45px);
+
+    animation:
+        skillsOrbTwo 12s ease-in-out infinite alternate;
+
+    z-index: 0;
+
+    pointer-events: none;
 }
 
-.skill-info{
-    width:100%;
+
+/* =========================================
+   ORB ANIMATION 1
+========================================= */
+
+@keyframes skillsOrbOne {
+
+    0% {
+        transform:
+            translate(0, 0)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate(180px, 100px)
+            scale(1.2);
+    }
+
+    100% {
+        transform:
+            translate(80px, 220px)
+            scale(0.9);
+    }
 }
 
-.skill-info h5{
-    margin-bottom:5px;
+
+/* =========================================
+   ORB ANIMATION 2
+========================================= */
+
+@keyframes skillsOrbTwo {
+
+    0% {
+        transform:
+            translate(0, 0)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate(-150px, -100px)
+            scale(1.2);
+    }
+
+    100% {
+        transform:
+            translate(-50px, -180px)
+            scale(0.9);
+    }
 }
 
-.skill-info span{
-    font-weight:600;
-    color:#666;
+
+/* =========================================
+   BACKGROUND GRID
+========================================= */
+
+.skills-content::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image:
+        linear-gradient(
+            rgba(190, 100, 255, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(190, 100, 255, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 50px 50px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black 15%,
+            black 85%,
+            transparent
+        );
+
+    -webkit-mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black 15%,
+            black 85%,
+            transparent
+        );
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.skills-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.skills-heading {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+
+/* =========================================
+   SUBTITLE
+========================================= */
+
+.section-subtitle {
+    color: #d58cff;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 0 10px rgba(213, 140, 255, 0.7);
+
+    animation:
+        skillsHeadingGlow 3s ease-in-out infinite alternate;
+}
+
+
+/* =========================================
+   HEADING GLOW
+========================================= */
+
+@keyframes skillsHeadingGlow {
+
+    from {
+        text-shadow:
+            0 0 8px rgba(213, 140, 255, 0.4);
+    }
+
+    to {
+        text-shadow:
+            0 0 18px rgba(213, 140, 255, 0.9);
+    }
+}
+
+
+/* =========================================
+   MAIN TITLE
+========================================= */
+
+.section-title {
+    font-size: 44px;
+
+    font-weight: 700;
+
+    margin: 15px 0;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 15px rgba(170, 80, 255, 0.6);
+}
+
+
+/* =========================================
+   TITLE UNDERLINE
+========================================= */
+
+.section-title::after {
+    content: "";
+
+    display: block;
+
+    width: 70px;
+    height: 4px;
+
+    margin: 15px auto 0;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7b2cff,
+            #d58cff,
+            #7b2cff
+        );
+
+    box-shadow:
+        0 0 12px rgba(190, 80, 255, 0.7);
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.section-description {
+    color:
+        rgba(255, 255, 255, 0.78);
+
+    max-width: 700px;
+
+    margin: 20px auto 0;
+
+    line-height: 1.8;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   CATEGORY
+========================================= */
+
+.skill-category {
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: 65px;
+}
+
+
+/* =========================================
+   CATEGORY TITLE
+========================================= */
+
+.category-title {
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: #d98cff;
+
+    border-left:
+        4px solid #b65cff;
+
+    padding-left: 15px;
+
+    margin-bottom: 30px;
+
+    text-shadow:
+        0 0 12px rgba(182, 92, 255, 0.5);
+}
+
+
+/* =========================================
+   SKILL CARD
+========================================= */
+
+.skill-card {
+    position: relative;
+
+    overflow: hidden;
+
+    height: 100%;
+
+    min-height: 135px;
+
+    padding: 25px;
+
+    border:
+        1px solid rgba(190, 110, 255, 0.35);
+
+    border-left:
+        4px solid #b65cff;
+
+    border-radius: 20px;
+
+    background:
+        rgba(20, 12, 35, 0.78);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.5),
+        inset 0 0 20px rgba(170, 70, 255, 0.05);
+
+    transition:
+        all 0.4s ease;
+}
+
+
+/* =========================================
+   CARD HOVER
+========================================= */
+
+.skill-card:hover {
+
+    transform:
+        translateY(-12px);
+
+    border-color:
+        rgba(210, 130, 255, 0.85);
+
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.65),
+        0 0 35px rgba(170, 70, 255, 0.30),
+        inset 0 0 30px rgba(170, 70, 255, 0.08);
+}
+
+
+/* =========================================
+   CARD TOP GLOW
+========================================= */
+
+.skill-card::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 10%;
+
+    width: 80%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d58cff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 15px #c45cff;
+
+    opacity: 0.6;
+
+    z-index: 5;
+}
+
+
+/* =========================================
+   CARD SHINE
+========================================= */
+
+.skill-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 60%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.08),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        0.8s;
+
+    z-index: 4;
+
+    pointer-events: none;
+}
+
+
+.skill-card:hover::before {
+    left: 140%;
+}
+
+
+/* =========================================
+   SKILL HEADER
+========================================= */
+
+.skill-header {
+    position: relative;
+
+    z-index: 6;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+}
+
+
+/* =========================================
+   SKILL ICON
+========================================= */
+
+.skill-icon {
+
+    width: 55px;
+    height: 55px;
+
+    min-width: 55px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 31px;
+
+    color: #d58cff;
+
+    background:
+        rgba(150, 60, 255, 0.14);
+
+    border:
+        1px solid rgba(190, 100, 255, 0.35);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 15px rgba(170, 70, 255, 0.15);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+/* =========================================
+   ICON HOVER
+========================================= */
+
+.skill-card:hover .skill-icon {
+
+    background:
+        rgba(150, 60, 255, 0.25);
+
+    border-color:
+        rgba(210, 130, 255, 0.75);
+
+    box-shadow:
+        0 0 25px rgba(170, 70, 255, 0.35);
+}
+
+
+/* =========================================
+   SKILL INFORMATION
+========================================= */
+
+.skill-info {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+
+/* =========================================
+   SKILL NAME
+========================================= */
+
+.skill-info h5 {
+
+    margin: 0;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    color: #ffffff;
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+
+.skill-card:hover .skill-info h5 {
+
+    color: #e3b3ff;
+
+    text-shadow:
+        0 0 15px rgba(213, 140, 255, 0.5);
+}
+
+
+/* =========================================
+   PERCENTAGE
+========================================= */
+
+.skill-info span {
+
+    font-weight: 600;
+
+    color: #d58cff;
+
+    font-size: 15px;
+
+    text-shadow:
+        0 0 8px rgba(213, 140, 255, 0.6);
+}
+
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+.progress {
+
+    position: relative;
+
+    z-index: 6;
+
+    height: 7px;
+
+    background:
+        rgba(255, 255, 255, 0.10);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-top: 20px;
+
+    box-shadow:
+        inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.progress-bar {
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7b2cff,
+            #c45cff,
+            #e39aff
+        );
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 10px rgba(190, 80, 255, 0.8),
+        0 0 20px rgba(170, 60, 255, 0.4);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   PROGRESS SHINE
+========================================= */
+
+.progress-bar::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 80%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.7),
+            transparent
+        );
+
+    animation:
+        progressShine 2.5s infinite;
+}
+
+
+@keyframes progressShine {
+
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 130%;
+    }
+}
+
+
+/* =========================================
+   FLOATING CARD ANIMATION
+========================================= */
+
+.skill-card:nth-child(1) {
+    animation:
+        skillFloat1 6s ease-in-out infinite;
+}
+
+.skill-card:nth-child(2) {
+    animation:
+        skillFloat2 7s ease-in-out infinite;
+}
+
+.skill-card:nth-child(3) {
+    animation:
+        skillFloat3 6.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   FLOAT ANIMATIONS
+========================================= */
+
+@keyframes skillFloat1 {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+
+@keyframes skillFloat2 {
+
+    0%,
+    100% {
+        transform: translateY(-3px);
+    }
+
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+
+@keyframes skillFloat3 {
+
+    0%,
+    100% {
+        transform: translateY(2px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+
+/* =========================================
+   STOP FLOAT ON HOVER
+========================================= */
+
+.skill-card:hover {
+    animation-play-state: paused;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+    #skills {
+        padding: 90px 0;
+    }
+
+    .section-title {
+        font-size: 38px;
+    }
+
+    .category-title {
+        font-size: 25px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    #skills {
+        padding: 80px 15px;
+    }
+
+    .skills-heading {
+        margin-bottom: 50px;
+    }
+
+    .section-title {
+        font-size: 34px;
+    }
+
+    .section-description {
+        font-size: 15px;
+    }
+
+    .skill-card {
+        min-height: auto;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+
+    #skills {
+        padding: 70px 15px;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .section-subtitle {
+        font-size: 13px;
+        letter-spacing: 3px;
+    }
+
+    .category-title {
+        font-size: 22px;
+        padding-left: 12px;
+    }
+
+    .skill-card {
+        padding: 20px;
+    }
+
+    .skill-icon {
+        width: 48px;
+        height: 48px;
+
+        min-width: 48px;
+
+        font-size: 27px;
+    }
+
+    .skill-info h5 {
+        font-size: 16px;
+    }
 }

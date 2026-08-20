@@ -2,6 +2,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import "../styles/hobbies.css";
 
+import hobbiesVideo from "../assets/skill_back.mp4";
+
 import {
   FaLaptopCode,
   FaPalette,
@@ -53,7 +55,35 @@ const hobbies = [
 function Hobbies() {
   return (
     <section id="hobbies">
-      <div className="container">
+
+      {/* ==============================
+          BACKGROUND VIDEO
+      ============================== */}
+
+      <video
+        className="hobbies-video"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
+        <source src={hobbiesVideo} type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+
+      {/* ==============================
+          VIDEO OVERLAY
+      ============================== */}
+
+      <div className="hobbies-overlay"></div>
+
+
+      {/* ==============================
+          CONTENT
+      ============================== */}
+
+      <div className="container hobbies-content">
 
         <motion.div
           className="section-heading"
@@ -62,13 +92,18 @@ function Hobbies() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
+
           <h5>MY HOBBIES</h5>
+
           <h2>What I Love Doing</h2>
+
           <p>
             Beyond software development, I enjoy activities that inspire
             creativity, continuous learning, and innovation.
           </p>
+
         </motion.div>
+
 
         <div className="row">
 
@@ -77,9 +112,17 @@ function Hobbies() {
             <motion.div
               className="col-lg-4 col-md-6 mb-4"
               key={index}
-              initial={{ opacity: 0, y: 80 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{
+                opacity: 0,
+                y: 80,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
               transition={{
                 duration: 0.6,
                 delay: index * 0.15,
@@ -124,6 +167,7 @@ function Hobbies() {
         </div>
 
       </div>
+
     </section>
   );
 }

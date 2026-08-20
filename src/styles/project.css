@@ -1,200 +1,1004 @@
-/* ===============================
-        PROJECT SECTION
-================================ */
+/* =========================================
+   PROJECT SECTION
+========================================= */
 
-#projects{
-    padding:100px 0;
-    background:linear-gradient(135deg,#f7f9ff,#edf3ff);
+#projects {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 100vh;
+
+    padding: 110px 0;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(123, 44, 255, 0.25),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(196, 92, 255, 0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(70, 40, 180, 0.18),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #090612,
+            #10081d,
+            #080611
+        );
+
+    background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        300% 300%;
+
+    animation: projectBackground 15s ease infinite;
 }
 
-.project-heading h6{
-    color:#0d6efd;
-    font-weight:700;
-    letter-spacing:3px;
-    text-transform:uppercase;
+
+/* =========================================
+   ANIMATED MAIN BACKGROUND
+========================================= */
+
+@keyframes projectBackground {
+
+    0% {
+        background-position:
+            0% 0%,
+            100% 0%,
+            50% 100%,
+            0% 50%;
+    }
+
+    50% {
+        background-position:
+            30% 30%,
+            70% 60%,
+            30% 70%,
+            100% 50%;
+    }
+
+    100% {
+        background-position:
+            0% 0%,
+            100% 0%,
+            50% 100%,
+            0% 50%;
+    }
 }
 
-.project-heading h2{
-    font-size:42px;
-    font-weight:700;
-    margin:15px 0;
+
+/* =========================================
+   GLOWING ORB - LEFT
+========================================= */
+
+#projects::before {
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    top: -150px;
+    left: -150px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(174, 70, 255, 0.30),
+            rgba(123, 44, 255, 0.12),
+            transparent 70%
+        );
+
+    border-radius: 50%;
+
+    filter: blur(35px);
+
+    animation:
+        projectOrbOne 10s ease-in-out infinite alternate;
+
+    z-index: 0;
+
+    pointer-events: none;
 }
 
-.project-heading p{
-    color:#666;
-    max-width:700px;
-    margin:auto;
-    line-height:1.8;
+
+/* =========================================
+   GLOWING ORB - RIGHT
+========================================= */
+
+#projects::after {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    right: -180px;
+    bottom: -180px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(90, 60, 255, 0.28),
+            rgba(196, 92, 255, 0.10),
+            transparent 70%
+        );
+
+    border-radius: 50%;
+
+    filter: blur(45px);
+
+    animation:
+        projectOrbTwo 12s ease-in-out infinite alternate;
+
+    z-index: 0;
+
+    pointer-events: none;
 }
 
-/* Card */
 
-.project-card{
+/* =========================================
+   ORB ANIMATION 1
+========================================= */
 
-    border:none;
+@keyframes projectOrbOne {
 
-    border-radius:20px;
+    0% {
+        transform:
+            translate(0, 0)
+            scale(1);
+    }
 
-    overflow:hidden;
+    50% {
+        transform:
+            translate(180px, 100px)
+            scale(1.2);
+    }
 
-    background:#fff;
+    100% {
+        transform:
+            translate(80px, 220px)
+            scale(0.9);
+    }
+}
 
-    box-shadow:0 15px 35px rgba(0,0,0,.08);
 
-    transition:.4s;
+/* =========================================
+   ORB ANIMATION 2
+========================================= */
+
+@keyframes projectOrbTwo {
+
+    0% {
+        transform:
+            translate(0, 0)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translate(-150px, -100px)
+            scale(1.2);
+    }
+
+    100% {
+        transform:
+            translate(-50px, -180px)
+            scale(0.9);
+    }
+}
+
+
+/* =========================================
+   BACKGROUND GRID
+========================================= */
+
+.projects-content::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image:
+        linear-gradient(
+            rgba(190, 100, 255, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(190, 100, 255, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 50px 50px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black 15%,
+            black 85%,
+            transparent
+        );
+
+    -webkit-mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black 15%,
+            black 85%,
+            transparent
+        );
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* =========================================
+   PROJECT CONTENT
+========================================= */
+
+.projects-content {
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   PROJECT HEADING
+========================================= */
+
+.project-heading {
+    text-align: center;
+
+    margin-bottom: 70px;
+}
+
+
+/* =========================================
+   SUBTITLE
+========================================= */
+
+.project-heading h6 {
+    color: #d58cff;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 0 10px rgba(213, 140, 255, 0.7);
+
+    animation:
+        headingGlow 3s ease-in-out infinite alternate;
+}
+
+
+/* =========================================
+   HEADING GLOW
+========================================= */
+
+@keyframes headingGlow {
+
+    from {
+        text-shadow:
+            0 0 8px rgba(213, 140, 255, 0.4);
+    }
+
+    to {
+        text-shadow:
+            0 0 18px rgba(213, 140, 255, 0.9);
+    }
+}
+
+
+/* =========================================
+   MAIN TITLE
+========================================= */
+
+.project-heading h2 {
+    font-size: 44px;
+
+    font-weight: 700;
+
+    margin: 15px 0;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 15px rgba(170, 80, 255, 0.6);
+}
+
+
+/* =========================================
+   TITLE UNDERLINE
+========================================= */
+
+.project-heading h2::after {
+    content: "";
+
+    display: block;
+
+    width: 70px;
+    height: 4px;
+
+    margin: 15px auto 0;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7b2cff,
+            #d58cff,
+            #7b2cff
+        );
+
+    box-shadow:
+        0 0 12px rgba(190, 80, 255, 0.7);
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.project-heading p {
+    color:
+        rgba(255, 255, 255, 0.78);
+
+    max-width: 700px;
+
+    margin: 20px auto 0;
+
+    line-height: 1.8;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   PROJECT GRID
+========================================= */
+
+.projects-grid {
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   PROJECT CARD
+========================================= */
+
+.project-card {
+    position: relative;
+
+    overflow: hidden;
+
+    height: 100%;
+
+    border:
+        1px solid rgba(190, 110, 255, 0.35) !important;
+
+    border-left:
+        4px solid #b65cff !important;
+
+    border-radius: 20px !important;
+
+    background:
+        rgba(20, 12, 35, 0.78) !important;
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.5),
+        inset 0 0 20px rgba(170, 70, 255, 0.05);
+
+    transition:
+        all 0.4s ease;
+}
+
+
+/* =========================================
+   CARD HOVER
+========================================= */
+
+.project-card:hover {
+    transform:
+        translateY(-12px);
+
+    border-color:
+        rgba(210, 130, 255, 0.85) !important;
+
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.65),
+        0 0 35px rgba(170, 70, 255, 0.30),
+        inset 0 0 30px rgba(170, 70, 255, 0.08);
+}
+
+
+/* =========================================
+   CARD TOP GLOW
+========================================= */
+
+.project-card::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 10%;
+
+    width: 80%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #d58cff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 15px #c45cff;
+
+    opacity: 0.6;
+
+    z-index: 5;
+}
+
+
+/* =========================================
+   CARD SHINE
+========================================= */
+
+.project-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 60%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.08),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        0.8s;
+
+    z-index: 4;
+
+    pointer-events: none;
+}
+
+
+.project-card:hover::before {
+    left: 140%;
+}
+
+
+/* =========================================
+   PROJECT IMAGE
+========================================= */
+
+.project-image {
+    position: relative;
+
+    width: 100%;
+
+    height: 240px;
+
+    overflow: hidden;
+
+    background: #120b20 !important;
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.project-image img {
+    width: 100% !important;
+
+    height: 240px !important;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.7s ease,
+        filter 0.7s ease;
+}
+
+
+/* =========================================
+   IMAGE HOVER
+========================================= */
+
+.project-card:hover
+.project-image img {
+
+    transform:
+        scale(1.08);
+
+    filter:
+        brightness(1.1)
+        saturate(1.2);
+}
+
+
+/* =========================================
+   IMAGE OVERLAY
+========================================= */
+
+.project-image::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(9, 6, 18, 0.75),
+            rgba(9, 6, 18, 0.05) 65%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   CARD BODY
+========================================= */
+
+.project-card .card-body {
+
+    position: relative;
+
+    padding: 25px !important;
+
+    min-height: 250px;
+
+    background:
+        rgba(20, 12, 35, 0.90) !important;
+
+    color: #ffffff !important;
+
+    border: none !important;
+}
+
+
+/* =========================================
+   PROJECT TITLE
+========================================= */
+
+.project-card .card-body h4 {
+
+    margin: 0 0 15px 0;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    color:
+        #ffffff !important;
+
+    text-shadow:
+        0 0 10px rgba(213, 140, 255, 0.25);
+}
+
+
+/* =========================================
+   PROJECT TITLE HOVER
+========================================= */
+
+.project-card:hover
+.card-body h4 {
+
+    color:
+        #e3b3ff !important;
+
+    text-shadow:
+        0 0 15px rgba(213, 140, 255, 0.5);
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.project-card .card-body p {
+
+    margin-top: 12px;
+
+    color:
+        rgba(255, 255, 255, 0.75) !important;
+
+    line-height: 1.8;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   TECHNOLOGY STACK
+========================================= */
+
+.tech-stack {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin: 20px 0;
+}
+
+
+/* =========================================
+   TECHNOLOGY BADGES
+========================================= */
+
+.tech-stack .badge {
+
+    background:
+        rgba(150, 60, 255, 0.14) !important;
+
+    color:
+        #d58cff !important;
+
+    border:
+        1px solid rgba(190, 100, 255, 0.35) !important;
+
+    margin: 3px;
+
+    padding: 9px 15px;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition:
+        all 0.3s ease;
+
+    box-shadow:
+        0 0 10px rgba(170, 70, 255, 0.08);
+}
+
+
+/* =========================================
+   BADGE HOVER
+========================================= */
+
+.tech-stack .badge:hover {
+
+    color:
+        #ffffff !important;
+
+    background:
+        rgba(150, 60, 255, 0.28) !important;
+
+    border-color:
+        rgba(210, 130, 255, 0.8) !important;
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 0 15px rgba(170, 70, 255, 0.3);
+}
+
+
+/* =========================================
+   BUTTON AREA
+========================================= */
+
+.project-buttons {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.project-buttons .btn {
+
+    flex: 1;
+
+    min-width: 110px;
+
+    border-radius: 30px;
+
+    padding: 10px 18px;
+
+    font-weight: 600;
+
+    transition:
+        all 0.35s ease;
+}
+
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.project-buttons .btn-primary {
+
+    background:
+        linear-gradient(
+            135deg,
+            #7b2cff,
+            #c45cff
+        ) !important;
+
+    border:
+        1px solid rgba(220, 160, 255, 0.4) !important;
+
+    color:
+        #ffffff !important;
+
+    box-shadow:
+        0 0 15px rgba(170, 70, 255, 0.25);
+}
+
+
+/* =========================================
+   OUTLINE BUTTON
+========================================= */
+
+.project-buttons .btn-outline-primary {
+
+    background:
+        rgba(150, 60, 255, 0.08) !important;
+
+    color:
+        #d58cff !important;
+
+    border:
+        1px solid rgba(190, 100, 255, 0.5) !important;
+}
+
+
+/* =========================================
+   BUTTON HOVER
+========================================= */
+
+.project-buttons .btn:hover {
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 0 25px rgba(170, 70, 255, 0.4);
+}
+
+
+/* =========================================
+   PROJECT CARD FLOATING ANIMATION
+========================================= */
+
+.project-card:nth-child(1) {
+    animation:
+        projectFloat1 6s ease-in-out infinite;
+}
+
+
+.project-card:nth-child(2) {
+    animation:
+        projectFloat2 7s ease-in-out infinite;
+}
+
+
+.project-card:nth-child(3) {
+    animation:
+        projectFloat3 6.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   FLOAT ANIMATIONS
+========================================= */
+
+@keyframes projectFloat1 {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+
+@keyframes projectFloat2 {
+
+    0%,
+    100% {
+        transform: translateY(-3px);
+    }
+
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+
+@keyframes projectFloat3 {
+
+    0%,
+    100% {
+        transform: translateY(2px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+
+/* =========================================
+   STOP FLOAT WHEN HOVERING
+========================================= */
+
+.project-card:hover {
+    animation-play-state: paused;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+    #projects {
+        padding: 90px 0;
+    }
+
+    .project-heading h2 {
+        font-size: 38px;
+    }
+
+    .project-image,
+    .project-image img {
+        height: 230px !important;
+    }
 
 }
 
-.project-card:hover{
 
-    box-shadow:0 25px 50px rgba(13,110,253,.18);
+/* =========================================
+   MOBILE
+========================================= */
 
-}
+@media (max-width: 768px) {
 
-/* Image */
+    #projects {
+        padding: 80px 15px;
+    }
 
-.project-image{
+    .project-heading {
+        margin-bottom: 50px;
+    }
 
-    overflow:hidden;
+    .project-heading h2 {
+        font-size: 34px;
+    }
 
-}
+    .project-heading p {
+        font-size: 15px;
+    }
 
-.project-image img{
+    .project-image,
+    .project-image img {
+        height: 220px !important;
+    }
 
-    height:240px;
+    .project-buttons {
+        flex-direction: column;
+    }
 
-    object-fit:cover;
+    .project-buttons .btn {
+        width: 100%;
 
-    transition:.6s;
-
-}
-
-.project-card:hover img{
-
-    transform:scale(1.08);
-
-}
-
-/* Body */
-
-.project-card .card-body{
-
-    padding:25px;
-
-}
-
-.project-card h4{
-
-    font-weight:700;
-
-    margin-bottom:15px;
+        flex: none;
+    }
 
 }
 
-.project-card p{
 
-    color:#666;
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
-    line-height:1.8;
+@media (max-width: 576px) {
 
-}
+    #projects {
+        padding: 70px 15px;
+    }
 
-/* Badges */
+    .project-heading h2 {
+        font-size: 30px;
+    }
 
-.tech-stack{
+    .project-heading h6 {
+        font-size: 13px;
 
-    margin:20px 0;
+        letter-spacing: 3px;
+    }
 
-}
+    .project-card .card-body {
+        padding: 20px !important;
 
-.tech-stack .badge{
+        min-height: auto;
+    }
 
-    background:#eef4ff;
+    .project-card .card-body h4 {
+        font-size: 20px;
+    }
 
-    color:#0d6efd;
+    .project-card .card-body p {
+        font-size: 14px;
+    }
 
-    margin:5px;
+    .project-image,
+    .project-image img {
+        height: 210px !important;
+    }
 
-    padding:10px 16px;
-
-    border-radius:20px;
-
-    font-size:13px;
-
-    font-weight:600;
-
-}
-
-/* Buttons */
-
-.project-buttons{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap:10px;
-
-}
-
-.project-buttons .btn{
-
-    flex:1;
-
-    min-width:110px;
-
-    border-radius:30px;
-
-    transition:.4s;
-
-}
-
-.project-buttons .btn:hover{
-
-    transform:translateY(-4px);
-
-}
-
-/* Responsive */
-
-@media(max-width:992px){
-
-.project-heading h2{
-
-font-size:36px;
-
-}
-
-}
-
-@media(max-width:768px){
-
-#projects{
-
-padding:80px 0;
-
-}
-
-.project-card img{
-
-height:220px;
-
-}
-
-.project-buttons{
-
-flex-direction:column;
-
-}
-
-}
-
-@media(max-width:576px){
-
-.project-heading h2{
-
-font-size:30px;
-
-}
-
-}
+} 

@@ -5,6 +5,7 @@ import {
   FaGraduationCap,
   FaBriefcase,
 } from "react-icons/fa";
+import educationVideo from "../assets/education.mp4";
 
 const education = [
   {
@@ -51,7 +52,25 @@ const experience = [
 function Qualification() {
   return (
     <section id="qualification">
-      <div className="container">
+
+      {/* Background Video */}
+      <video
+        className="qualification-video"
+        autoPlay
+        loop
+        muted
+        playsInline
+      >
+        <source
+          src={educationVideo}
+          type="video/mp4"
+        />
+      </video>
+
+      {/* Dark overlay */}
+      <div className="qualification-overlay"></div>
+
+      <div className="container qualification-content">
 
         <motion.div
           className="qualification-heading"
@@ -61,7 +80,9 @@ function Qualification() {
           transition={{ duration: 0.8 }}
         >
           <h5>MY JOURNEY</h5>
+
           <h2>Qualification & Experience</h2>
+
           <p>
             My academic background and professional experience in software
             development, UI/UX design, and technical training.
@@ -71,7 +92,6 @@ function Qualification() {
         <div className="qualification-container">
 
           {/* Education */}
-
           <motion.div
             className="qualification-box"
             initial={{ opacity: 0, x: -80 }}
@@ -110,7 +130,6 @@ function Qualification() {
           </motion.div>
 
           {/* Experience */}
-
           <motion.div
             className="qualification-box"
             initial={{ opacity: 0, x: 80 }}
@@ -156,8 +175,8 @@ function Qualification() {
           </motion.div>
 
         </div>
-
       </div>
+
     </section>
   );
 }

@@ -144,6 +144,9 @@ function Hero() {
                   "UI/UX Designer",
                   2000,
 
+                  "Machine Learning Engineering",
+                  2000,
+
                   "React Developer",
                   2000,
 

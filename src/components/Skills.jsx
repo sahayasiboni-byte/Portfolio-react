@@ -56,18 +56,6 @@ const skillCategories = [
   },
 
   {
-    title: "Tools & Design",
-    skills: [
-      { name: "Git", icon: <FaGitAlt />, percent: 85 },
-      { name: "GitHub", icon: <FaGithub />, percent: 90 },
-      { name: "Figma", icon: <FaFigma />, percent: 95 },
-      { name: "Canva", icon: <FaPaintBrush />, percent: 95 },
-      { name: "Photoshop", icon: <FaPaintBrush />, percent: 80 },
-      { name: "Illustrator", icon: <FaPencilAlt />, percent: 75 },
-    ],
-  },
-
-  {
   title: "Data Science & Machine Learning",
   skills: [
     { name: "NumPy", icon: <SiNumpy />, percent: 85 },
@@ -80,6 +68,20 @@ const skillCategories = [
     { name: "Data Structures", icon: <FaCode />, percent: 85 },
   ],
 },
+
+  {
+    title: "Tools & Design",
+    skills: [
+      { name: "Git", icon: <FaGitAlt />, percent: 85 },
+      { name: "GitHub", icon: <FaGithub />, percent: 90 },
+      { name: "Figma", icon: <FaFigma />, percent: 95 },
+      { name: "Canva", icon: <FaPaintBrush />, percent: 95 },
+      { name: "Photoshop", icon: <FaPaintBrush />, percent: 80 },
+      { name: "Illustrator", icon: <FaPencilAlt />, percent: 75 },
+    ],
+  },
+
+  
 ];
 
 function Skills() {

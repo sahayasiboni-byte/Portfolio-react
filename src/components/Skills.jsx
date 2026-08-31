@@ -2,8 +2,34 @@ import React from "react";
 import { motion } from "framer-motion";
 import "../styles/skills.css";
 import {
-  FaHtml5,FaCss3Alt,FaJs,FaReact,FaPython,FaJava,FaGitAlt,FaGithub,FaFigma,FaPaintBrush,FaPencilAlt,
+  FaHtml5,
+  FaCss3Alt,
+  FaJs,
+  FaReact,
+  FaPython,
+  FaJava,
+  FaGitAlt,
+  FaGithub,
+  FaFigma,
+  FaPaintBrush,
+  FaPencilAlt,
+  FaDatabase,
+  FaChartBar,
+  FaCode,
 } from "react-icons/fa";
+
+import {
+  SiBootstrap,
+  SiDjango,
+  SiMysql,
+  SiNumpy,
+  SiPandas,
+  SiScikitlearn,
+  SiTensorflow,
+  SiOpencv,
+  SiMatplotlib,
+  SiSeaborn,
+} from "react-icons/si";
 
 import {SiBootstrap,SiDjango,SiMysql,} from "react-icons/si";
 
@@ -40,6 +66,20 @@ const skillCategories = [
       { name: "Illustrator", icon: <FaPencilAlt />, percent: 75 },
     ],
   },
+
+  {
+  title: "Data Science & Machine Learning",
+  skills: [
+    { name: "NumPy", icon: <SiNumpy />, percent: 85 },
+    { name: "Pandas", icon: <SiPandas />, percent: 85 },
+    { name: "Scikit-learn", icon: <SiScikitlearn />, percent: 80 },
+    { name: "TensorFlow", icon: <SiTensorflow />, percent: 75 },
+    { name: "OpenCV", icon: <SiOpencv />, percent: 80 },
+    { name: "Matplotlib", icon: <SiMatplotlib />, percent: 85 },
+    { name: "Seaborn", icon: <SiSeaborn />, percent: 80 },
+    { name: "Data Structures", icon: <FaCode />, percent: 85 },
+  ],
+},
 ];
 
 function Skills() {

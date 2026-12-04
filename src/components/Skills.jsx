@@ -47,7 +47,6 @@ const skillCategories = [
       { name: "Python", icon: <FaPython />, percent: 90 },
       { name: "Django", icon: <SiDjango />, percent: 85 },
       { name: "MySQL", icon: <SiMysql />, percent: 80 },
-      { name: "Java", icon: <FaJava />, percent: 75 },
     ],
   },
 

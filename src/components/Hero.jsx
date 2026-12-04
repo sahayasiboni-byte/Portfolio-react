@@ -138,20 +138,18 @@ function Hero() {
 
               <TypeAnimation
                 sequence={[
-                  "Web Developer",
+                  "Full Stack Python Developer",
+                  2000,
+
+                  "React.js Developer",
                   2000,
 
                   "UI/UX Designer",
                   2000,
 
-                  "Machine Learning Engineering",
+                  "Machine Learning Enthusiast",
                   2000,
-
-                  "React Developer",
-                  2000,
-
-                  "Full Stack Developer",
-                  2000,
+                  
                 ]}
                 speed={50}
                 repeat={Infinity}
